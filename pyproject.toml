@@ -7,9 +7,7 @@ authors = [
     { name = "Alistair Pattison", email = "alistairpattison@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = [
-    "ipython>=9.5.0",
-]
+dependencies = []
 
 [project.optional-dependencies]
 polars = [
@@ -18,7 +16,17 @@ polars = [
 pandas = [
     "pandas>=2.3.2",
 ]
+numpy = [
+    "matplotlib>=3.10.6",
+    "numpy>=2.3.3",
+]
 
 [build-system]
 requires = ["uv_build>=0.8.3,<0.9.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipython>=9.5.0",
+    "pytest>=8.4.2",
+]

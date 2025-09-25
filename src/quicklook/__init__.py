@@ -17,6 +17,28 @@ HANDLERS: HandlerDict = {
     str: string_handler,
 }
 
+
+try:
+    import numpy as np
+    import matplotlib.pyplot as plt
+
+    import io
+
+    def numpy_handler(arr: np.ndarray, n_points: int):
+        buf = io.BytesIO()
+
+        fig, ax = plt.subplots()
+        ax.plot(arr)
+        fig.savefig(buf, format="pdf")
+        plt.close(fig)
+
+        return "pdf", buf.getvalue()
+
+    HANDLERS |= {np.ndarray: numpy_handler}
+except ImportError:
+    pass
+
+
 try:
     import polars as pl
 

@@ -2,6 +2,7 @@ from string import ascii_letters
 
 import polars as pl
 import pandas as pd
+import numpy as np
 
 from quicklook import ql
 
@@ -43,7 +44,9 @@ def test_pandas():
 
 
 def test_numpy():
-    raise NotImplementedError
+    arr = np.sin(np.linspace(0, 10, 100))
+
+    ql(arr)
 
 
 def test_image():
